@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare | Smart Farming Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #f0fdf4, #ffffff); /* green-50 to white */
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1499529112087-7cb3b7226cd2?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .feature-card {
+            background-color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid #e5e7eb; /* gray-200 */
+        }
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+            border-color: #22c55e; /* green-500 */
+        }
+        .glow-icon {
+            filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.4));
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-4 flex items-center gap-3">
+            <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.311a15.045 15.045 0 01-7.5 0C4.508 19.662 2.25 17.434 2.25 14.25V9a1.5 1.5 0 011.5-1.5h15A1.5 1.5 0 0121 9v5.25c0 3.184-2.258 5.412-5.25 5.662z" />
+            </svg>
+            <h1 class="text-3xl font-bold tracking-tight text-green-900">AgriCare</h1>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg py-32 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-6xl font-black mb-4 leading-tight tracking-tight fade-in-up">Revolutionizing Agriculture Through Technology</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-green-100 fade-in-up" style="animation-delay: 0.2s;">Boosting efficiency, conserving resources, and maximizing your yield with data-driven smart farming solutions.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-green-900 tracking-tight">Our Smart Farming Services</h2>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto text-lg">Leveraging cutting-edge AI and IoT to provide actionable insights for the modern farmer.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                        <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Water Usage Tracking & Optimization</h3>
+                    <p class="text-gray-600">Get precise, real-time data on your water consumption to eliminate waste and reduce operational costs.</p>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                        <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-3.75h.008v.008H12v-.008z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Irrigation Scheduling Recommendations</h3>
+                    <p class="text-gray-600">Our AI analyzes weather and soil data to determine the perfect time to water your crops.</p>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                        <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-12a2.25 2.25 0 01-2.25-2.25V3m12.75 0v6.75a2.25 2.25 0 01-2.25 2.25H9A2.25 2.25 0 016.75 9.75V3m12.75 0h.008v.008H20.25V3z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Water Usage Forecasting</h3>
+                    <p class="text-gray-600">Plan with confidence. Our models forecast future water needs based on crop growth and climate patterns.</p>
+                </div>
+                <!-- Service Card 4 -->
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                        <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-1.007 1.11-1.007h2.59c.55 0 1.02.465 1.11 1.007l.073.438c.11.662.698 1.18 1.385 1.18h2.124c.687 0 1.27.533 1.372 1.214l.072.438c.09.542-.224 1.057-.78 1.258l-2.124.708c-.687.228-1.158.828-1.158 1.558l.072.438c.09.542.56 1.007 1.11 1.007h2.59c.55 0 1.02.465 1.11 1.007l.073.438c.11.662.698 1.18 1.385 1.18h2.124c.687 0 1.27.533 1.372 1.214l.072.438c.09.542-.224 1.057-.78 1.258l-2.124.708c-.687.228-1.158.828-1.158 1.558l.072.438c.09.542.56 1.007 1.11 1.007h2.59c.55 0 1.02.465 1.11 1.007l.073.438a1.125 1.125 0 01-2.248 0l-.073-.438c-.11-.662-.698-1.18-1.385-1.18h-2.124a1.125 1.125 0 01-1.158-1.558l.072-.438c.09-.542.56-1.007 1.11-1.007h2.59a1.125 1.125 0 010-2.25h-2.59a1.125 1.125 0 01-1.11-1.007l-.073-.438c-.11-.662-.698-1.18-1.385-1.18h-2.124a1.125 1.125 0 01-1.158-1.558l.072-.438c.09-.542.56-1.007 1.11-1.007h2.59a1.125 1.125 0 010-2.25h-2.59a1.125 1.125 0 01-1.11-1.007l-.073-.438c-.11-.662-.698-1.18-1.385-1.18H9.594z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Crop-Specific Irrigation Advice</h3>
+                    <p class="text-gray-600">Receive tailored irrigation plans and nutrient advice for different crops, from corn to vegetables.</p>
+                </div>
+                <!-- Service Card 5 -->
+                <div class="feature-card p-8 rounded-2xl">
+                     <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                        <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008H9v-.008z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">AI-Powered Disease Analysis</h3>
+                    <p class="text-gray-600">Detect threats early. Upload a plant image and our AI provides instant analysis for common diseases and pests.</p>
+                </div>
+                 <!-- Service Card 6 -->
+                 <div class="feature-card p-8 rounded-2xl">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-5 glow-icon">
+                       <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.136 12.006a8.25 8.25 0 0113.728 0M1.984 8.974a12 12 0 0119.032 0M12 17.25h.008v.008H12v-.008z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Live Data Feed (IoT)</h3>
+                    <p class="text-gray-600">Get a real-time view of your fields with IoT sensors streaming crucial data directly to your dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-900/95">
+        <div class="container mx-auto px-6 py-8 text-center text-green-200">
+            <p>&copy; 2024 AgriCare Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+

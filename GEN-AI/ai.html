@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare | AI Crop Disease Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4, #ffffff); /* green-50 to white */
+        }
+        .file-uploader {
+            transition: all 0.3s ease;
+            border-style: dashed;
+        }
+        .file-uploader.drag-over {
+            border-color: #22c55e; /* green-500 */
+            background-color: #dcfce7; /* green-100 */
+        }
+        .spinner {
+            border-top-color: #22c55e;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 10px 20px -5px rgba(34, 197, 94, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-4 flex items-center gap-3">
+            <svg class="w-8 h-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.311a15.045 15.045 0 01-7.5 0C4.508 19.662 2.25 17.434 2.25 14.25V9a1.5 1.5 0 011.5-1.5h15A1.5 1.5 0 0121 9v5.25c0 3.184-2.258 5.412-5.25 5.662z" />
+            </svg>
+            <h1 class="text-3xl font-bold tracking-tight text-green-900">AgriCare</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+        <div class="text-center max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-green-900 tracking-tight">AI-Powered Crop Disease Detection</h2>
+            <p class="mt-4 text-lg text-gray-600">Instantly identify crop diseases from an image or video. Get accurate results and actionable advice in seconds.</p>
+        </div>
+
+        <!-- Uploader Module -->
+        <div id="uploader-module" class="mt-12 max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+            <div id="drop-zone" class="file-uploader border-2 border-gray-300 rounded-lg p-10 text-center cursor-pointer">
+                <input type="file" id="file-input" class="hidden" accept="image/*,video/*">
+                <div class="flex flex-col items-center">
+                    <svg class="w-16 h-16 text-green-500 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <p class="text-gray-700 font-semibold">Drag & drop your file here</p>
+                    <p class="text-gray-500 text-sm mt-1">Image or video (max 50MB)</p>
+                    <button id="browse-btn" class="mt-4 bg-green-600 text-white font-bold py-2 px-5 rounded-lg btn-primary">
+                        Browse Files
+                    </button>
+                </div>
+            </div>
+            <div id="preview" class="hidden mt-6">
+                <p class="text-sm font-semibold text-gray-600 mb-2">Your Upload:</p>
+                <div class="relative w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+                     <img id="image-preview" src="" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis & Results Module -->
+        <div id="analysis-module" class="hidden mt-12 max-w-2xl mx-auto">
+            <!-- Loading State -->
+            <div id="loading-state" class="text-center">
+                <div class="spinner w-12 h-12 rounded-full border-4 border-gray-200 mx-auto"></div>
+                <p id="status-text" class="mt-4 text-lg font-semibold text-gray-700">Analyzing with AI...</p>
+            </div>
+
+            <!-- Results State -->
+            <div id="results-state" class="hidden bg-white p-8 rounded-2xl shadow-xl border border-gray-100 fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-green-900">Analysis Complete</h3>
+                    <button id="reset-btn" class="text-sm text-gray-500 hover:text-gray-800">Analyze Another</button>
+                </div>
+                <div class="mt-6 border-t border-gray-200 pt-6">
+                    <div class="grid md:grid-cols-2 gap-6 items-start">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Detection Result</p>
+                            <p id="disease-name" class="text-xl font-bold text-red-600 mt-1">Tomato Late Blight</p>
+
+                            <p class="text-sm text-gray-500 font-medium mt-4">Confidence</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                                <div id="confidence-bar" class="bg-green-600 h-2.5 rounded-full" style="width: 98%"></div>
+                            </div>
+                            <p id="confidence-score" class="text-lg font-bold text-gray-800 text-right">98.7%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Recommended Action</p>
+                            <p id="recommendation" class="mt-1 text-gray-700 bg-green-50 p-3 rounded-lg border border-green-200">Apply a copper-based fungicide immediately. Ensure proper plant spacing for better air circulation and avoid overhead watering.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-transparent mt-16">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2024 AgriCare Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const browseBtn = document.getElementById('browse-btn');
+        const previewContainer = document.getElementById('preview');
+        const imagePreview = document.getElementById('image-preview');
+
+        const uploaderModule = document.getElementById('uploader-module');
+        const analysisModule = document.getElementById('analysis-module');
+        const loadingState = document.getElementById('loading-state');
+        const resultsState = document.getElementById('results-state');
+        const statusText = document.getElementById('status-text');
+        const resetBtn = document.getElementById('reset-btn');
+
+        // Handle file browse
+        browseBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        // Handle drag and drop
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        // Handle reset
+        resetBtn.addEventListener('click', () => {
+             analysisModule.classList.add('hidden');
+             resultsState.classList.add('hidden');
+             uploaderModule.classList.remove('hidden');
+             previewContainer.classList.add('hidden');
+             fileInput.value = '';
+        });
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            const file = files[0];
+
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                    startAnalysis();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // For video or other files, you might show a generic icon
+                alert('Please upload an image file.');
+            }
+        }
+
+        function startAnalysis() {
+            uploaderModule.classList.add('hidden');
+            analysisModule.classList.remove('hidden');
+            loadingState.classList.remove('hidden');
+            resultsState.classList.add('hidden');
+
+            statusText.textContent = 'Uploading file...';
+
+            setTimeout(() => {
+                statusText.textContent = 'Analyzing with AI...';
+            }, 1000);
+
+            // Simulate AI analysis time
+            setTimeout(() => {
+                loadingState.classList.add('hidden');
+                resultsState.classList.remove('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
+
